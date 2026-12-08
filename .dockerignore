@@ -1,0 +1,6 @@
+*
+!app/
+!prompts/
+!requirements*.txt
+!artifacts/replay.json
+**/__pycache__

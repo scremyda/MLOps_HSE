@@ -1,0 +1,236 @@
+{
+  "variant": "qwen2.5-coder:7b-v1",
+  "params": {
+    "commit": "d097213ceebe61ce44f725bc33e80d44b34289c5",
+    "eval_sha256": "8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35",
+    "requirements": "fd6b5378e51e0323c285e9154b1a8a3cd43cba3dc8043aa116af9bfa380bbae7",
+    "python": "3.12.9",
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 128,
+    "httpx": "0.28.1",
+    "fastapi": "0.115.12",
+    "pydantic": "2.11.5",
+    "model": "qwen2.5-coder:7b",
+    "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "prompt": "v1",
+    "mode": "live",
+    "prompt_sha256": "f37c2ba7dfd26e8dbfb397ba2b6459b2d937b425f5983df2e2951409d6f92ae0",
+    "command": "python -m pipeline.cli evaluate --run study"
+  },
+  "rows": [
+    {
+      "id": "c1",
+      "type": "feat",
+      "title": "feat: Добавлен формат экспорта JSON",
+      "input_tokens": 139,
+      "output_tokens": 24,
+      "status": 200,
+      "seconds": 0.34101
+    },
+    {
+      "id": "c2",
+      "type": "refactor",
+      "title": "refactor: Добавлен опциональный аргумент --verbose",
+      "input_tokens": 147,
+      "output_tokens": 29,
+      "status": 200,
+      "seconds": 0.37451
+    },
+    {
+      "id": "c3",
+      "type": "feat",
+      "title": "feat: Добавлен эндпоинт для проверки здоровья",
+      "input_tokens": 153,
+      "output_tokens": 27,
+      "status": 200,
+      "seconds": 0.36395
+    },
+    {
+      "id": "c4",
+      "type": "fix",
+      "title": "fix: Обработка случая пустого списка в функции mean",
+      "input_tokens": 161,
+      "output_tokens": 27,
+      "status": 200,
+      "seconds": 0.35011
+    },
+    {
+      "id": "c5",
+      "type": "fix",
+      "title": "fix: Исправление логики функции contains_zero",
+      "input_tokens": 163,
+      "output_tokens": 27,
+      "status": 200,
+      "seconds": 0.36141
+    },
+    {
+      "id": "c6",
+      "type": "fix",
+      "title": "fix: Исправление логики определения выходных дней",
+      "input_tokens": 161,
+      "output_tokens": 29,
+      "status": 200,
+      "seconds": 0.37949
+    },
+    {
+      "id": "c7",
+      "type": "refactor",
+      "title": "refactor: Упростил функцию total",
+      "input_tokens": 153,
+      "output_tokens": 24,
+      "status": 200,
+      "seconds": 0.32165
+    },
+    {
+      "id": "c8",
+      "type": "refactor",
+      "title": "refactor: Добавлено константу для количества минут в часе",
+      "input_tokens": 169,
+      "output_tokens": 32,
+      "status": 200,
+      "seconds": 0.38705
+    },
+    {
+      "id": "c9",
+      "type": "refactor",
+      "title": "refactor: Использование f-string для улучшения читаемости",
+      "input_tokens": 155,
+      "output_tokens": 32,
+      "status": 200,
+      "seconds": 0.38571
+    },
+    {
+      "id": "c10",
+      "type": "docs",
+      "title": "docs: Добавлено описание запуска проекта",
+      "input_tokens": 142,
+      "output_tokens": 25,
+      "status": 200,
+      "seconds": 0.32746
+    },
+    {
+      "id": "c11",
+      "type": "docs",
+      "title": "docs: Обновлен требуемая версия Python в документации",
+      "input_tokens": 144,
+      "output_tokens": 30,
+      "status": 200,
+      "seconds": 0.3622
+    },
+    {
+      "id": "c12",
+      "type": "docs",
+      "title": "docs: Добавлен комментарий к функции area",
+      "input_tokens": 160,
+      "output_tokens": 26,
+      "status": 200,
+      "seconds": 0.33074
+    },
+    {
+      "id": "c13",
+      "type": "test",
+      "title": "test: Добавлен тест для пустой строки",
+      "input_tokens": 154,
+      "output_tokens": 24,
+      "status": 200,
+      "seconds": 0.32282
+    },
+    {
+      "id": "c14",
+      "type": "test",
+      "title": "test: Обновлен тест для проверки суммы",
+      "input_tokens": 164,
+      "output_tokens": 25,
+      "status": 200,
+      "seconds": 0.40152
+    },
+    {
+      "id": "c15",
+      "type": "feat",
+      "title": "feat: Добавлен тест для функции sign с входным значением 0",
+      "input_tokens": 170,
+      "output_tokens": 30,
+      "status": 200,
+      "seconds": 0.38617
+    },
+    {
+      "id": "n1",
+      "status": 422,
+      "seconds": 1e-05
+    },
+    {
+      "id": "n2",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n3",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n4",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n5",
+      "status": 413,
+      "seconds": 1e-05
+    }
+  ],
+  "metrics": {
+    "macro_f1": 0.8647619047619047,
+    "p95": 0.40152,
+    "valid": 15,
+    "refusals": 5,
+    "matrix": {
+      "feat": {
+        "feat": 2,
+        "fix": 0,
+        "refactor": 1,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "fix": {
+        "feat": 0,
+        "fix": 3,
+        "refactor": 0,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "refactor": {
+        "feat": 0,
+        "fix": 0,
+        "refactor": 3,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "docs": {
+        "feat": 0,
+        "fix": 0,
+        "refactor": 0,
+        "docs": 3,
+        "test": 0,
+        "error": 0
+      },
+      "test": {
+        "feat": 1,
+        "fix": 0,
+        "refactor": 0,
+        "docs": 0,
+        "test": 2,
+        "error": 0
+      }
+    },
+    "vram_bytes": 5986631680,
+    "total_seconds": 5.39582
+  },
+  "run_id": "4910e6e7750f4805b5745717d8ea0108",
+  "artifact_uri": "mlflow-artifacts:/1/4910e6e7750f4805b5745717d8ea0108/artifacts"
+}

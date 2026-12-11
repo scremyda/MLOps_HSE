@@ -1,0 +1,5 @@
+{"release_id": "cs-5a08178f9c", "model": "qwen2.5-coder:14b", "prompt": "v2", "mode": "live", "request_id": "0bd934480d614993a5e1c7717498f49e", "status": 200, "seconds": 0.57811, "input_chars": 129, "input_tokens": 341, "output_tokens": 17, "output_chars": 36}
+{"release_id": "cs-5a08178f9c", "model": "qwen2.5-coder:14b", "prompt": "v2", "mode": "live", "request_id": "ba5cbfad608d4b8d83b29af207519cd3", "status": 200, "seconds": 0.42714, "input_chars": 202, "input_tokens": 365, "output_tokens": 19, "output_chars": 36}
+{"release_id": "cs-5a08178f9c", "model": "qwen2.5-coder:14b", "prompt": "v2", "mode": "live", "request_id": "fa16eb2296c54f38a76b148a01290e49", "status": 200, "seconds": 0.36681, "input_chars": 274, "input_tokens": 372, "output_tokens": 16, "output_chars": 28}
+{"release_id": "cs-5a08178f9c", "model": "qwen2.5-coder:14b", "prompt": "v2", "mode": "live", "request_id": "b6ab3902fc5f4521b5644affb6336aa9", "status": 422, "seconds": 0.00201, "input_chars": 0}
+{"release_id": "cs-5a08178f9c", "model": "qwen2.5-coder:14b", "prompt": "v2", "mode": "live", "request_id": "084da03bd65147b5bd73b43a8582268a", "status": 413, "seconds": 0.003, "input_chars": 6145}

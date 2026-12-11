@@ -1,5 +1,11 @@
 name: commitsense
 services:
+  prometheus:
+    image: prom/prometheus:v3.4.1
+    profiles: [monitoring]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
   ollama:
     image: ollama/ollama:0.12.6
     profiles: [gpu]
@@ -39,13 +45,13 @@ services:
     build:
       context: .
       target: api
-    image: commitsense:${IMAGE_TAG:-local}
+    image: commitsense:${IMAGE_TAG:-cs-5a08178f9c}
     ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
     environment:
       MODE: ${MODE:-live}
       MODEL: ${MODEL:-qwen2.5-coder:14b}
       PROMPT: ${PROMPT:-v2}
-      RELEASE_ID: ${RELEASE_ID:-local}
+      RELEASE_ID: ${RELEASE_ID:-cs-5a08178f9c}
       OLLAMA_URL: ${OLLAMA_URL:-http://cs-gpu:11434}
       TIMEOUT: ${TIMEOUT:-30}
 volumes:

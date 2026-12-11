@@ -1,0 +1,27 @@
+name: CommitSense
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m pipeline.release
+      - run: docker compose --profile training --profile gpu config --quiet
+      - name: Проверка DAG
+        run: |
+          docker build --target orchestration -t cs-airflow .
+          docker run --rm --entrypoint python -v "$PWD:/project" -w /project cs-airflow tests/check_dag.py
+      - name: Проверка Docker без GPU
+        run: |
+          docker build --target api -t commitsense:$GITHUB_SHA .
+          docker run -d --name api -p 127.0.0.1:8000:8000 -e MODE=replay commitsense:$GITHUB_SHA
+          python tests/smoke.py

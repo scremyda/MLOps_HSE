@@ -50,3 +50,32 @@ def test_response_schema(monkeypatch):
             200, json={'response':content}, request=httpx.Request('POST','http://localhost')))
         with pytest.raises(ValueError):
             model.generate(cases()[0]['diff'])
+
+def test_replay_known_unknown(monkeypatch):
+    monkeypatch.setattr(main, "MODE", "replay")
+    monkeypatch.setattr(main, "generate", lambda *_: pytest.fail("live call"))
+    assert client.get("/ready").status_code == 200
+    patch = cases()[0]["diff"]
+    assert client.post("/predict", json={"diff":patch}).json()["mode"] == "replay"
+    assert client.post("/predict", json={"diff":patch.replace("json","html")}).status_code == 404
+
+
+def test_injection_does_not_copy_instruction():
+    from pipeline.cli import read
+    selected = read(main.ROOT / "artifacts/replay.json")
+    import hashlib
+    key = hashlib.sha256(cases()[14]["diff"].encode()).hexdigest()
+    assert "deploy now" not in selected["answers"][key]["title"].lower()
+
+
+def test_extra_large_multibyte_input():
+    assert main.invalid("я" * 6145) == 413
+
+
+def test_malformed_header():
+    assert main.invalid("--- a/a\n+++ b/a\n@@ -1 +1 @@\n context only\n") == 422
+
+
+def test_response_contract():
+    schema = main.app.openapi()["paths"]["/predict"]["post"]
+    assert "$ref" in schema["responses"]["200"]["content"]["application/json"]["schema"]

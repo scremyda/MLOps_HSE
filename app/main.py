@@ -31,6 +31,16 @@ class Patch(BaseModel):
     diff: str
 
 
+class Prediction(BaseModel):
+    request_id: str
+    release_id: str
+    mode: str
+    model: str
+    prompt: str
+    type: str
+    title: str
+
+
 def invalid(diff):
     if len(diff.encode("utf8")) > 12288:
         return 413
@@ -97,7 +107,7 @@ async def validation_error(request, exc):
     return error(request, 422, "Ожидается поле diff с текстом изменений")
 
 
-@app.post("/predict")
+@app.post("/predict", response_model=Prediction)
 def predict(patch: Patch, request: Request):
     diff = patch.diff.replace("\r\n", "\n")
     request.state.usage = {"input_chars": len(diff)}

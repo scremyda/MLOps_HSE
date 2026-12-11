@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .cli import checked, read, reports_in, sha, write
-from .quality import ROOT, cases
+from .quality import ROOT, accept, cases
 
 
 def replay_data(report):
@@ -34,6 +34,7 @@ def verify(reports, release):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--export', type=Path)
+    parser.add_argument('--select', choices=['selected', 'previous'])
     args = parser.parse_args()
     target = ROOT / 'artifacts'
     folder = args.export or target
@@ -49,6 +50,15 @@ def main():
         write(target / 'replay.json', replay)
     if read(target / 'replay.json') != replay:
         raise ValueError('Сохранённые ответы не совпадают')
+    if args.select:
+        index = reports.index(chosen)
+        if args.select == 'previous':
+            options = [i for i in range(index) if accept(reports[i]['metrics'], reports[0]['metrics'])]
+            if not options:
+                raise ValueError('Нет предыдущего допустимого варианта')
+            index = options[-1]
+        print(index)
+        return
     print('PASS', release['release_id'], chosen['variant'])
 
 

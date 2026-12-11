@@ -29,4 +29,4 @@ version = call('/version')
 result = call('/predict', {'diff': case['diff']})
 assert result['request_id'] and result['release_id'] == version['release_id']
 assert result['title'].startswith(result['type'] + ': ')
-print(json.dumps(result, ensure_ascii=False))
+print(json.dumps(result, ensure_ascii=True))

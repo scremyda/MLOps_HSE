@@ -109,8 +109,10 @@ async def validation_error(request, exc):
 
 @app.post("/predict", response_model=Prediction)
 def predict(patch: Patch, request: Request):
+    request.state.usage = {"input_chars": len(patch.diff)}
+    if len(patch.diff.encode("utf8")) > 12288:
+        return error(request, 413, "Превышен лимит 12 КиБ")
     diff = patch.diff.replace("\r\n", "\n")
-    request.state.usage = {"input_chars": len(diff)}
     code = invalid(diff)
     if code:
         return error(request, code, "Превышен лимит 12 КиБ" if code == 413 else "Ожидается текстовый unified diff")

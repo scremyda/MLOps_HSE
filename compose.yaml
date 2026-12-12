@@ -25,6 +25,7 @@ services:
       default:
         aliases: [cs-tracking]
   airflow:
+    user: "${AIRFLOW_UID:-50000}:0"
     profiles: [training]
     build:
       context: .

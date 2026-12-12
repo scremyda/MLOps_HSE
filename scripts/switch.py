@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,6 +16,9 @@ def command(*args, env=None):
 
 def activate(config):
     env = {**os.environ, **config}
+    image = 'commitsense:' + config['IMAGE_TAG']
+    if command('docker', 'image', 'inspect', '-f', '{{.Id}}', image) != config['IMAGE_ID']:
+        raise RuntimeError('Идентификатор образа изменился')
     command('docker', 'compose', 'up', '-d', '--no-build', 'api', env=env)
     result = command(sys.executable, 'tests/smoke.py', 'http://127.0.0.1:' + config['API_PORT'])
     data = json.loads(result)
@@ -38,11 +42,18 @@ def main():
 
     if hashlib.sha256(manifest).hexdigest() != p['digest']:
         raise ValueError('Изменилась модель')
+    service = json.loads(command('docker','compose','config','--format','json'))['services']['api']
     config = dict(MODEL=p['model'], PROMPT=p['prompt'], RELEASE_ID='cs-' + report['run_id'][:10],
-                  MODE='live', API_PORT=os.getenv('API_PORT','8000'),
-                  IMAGE_TAG='build-' + command('git','rev-parse','--short','HEAD'))
+                  MODE='live', API_PORT=str(service['ports'][0]['published']),
+                  OLLAMA_URL=service['environment']['OLLAMA_URL'],
+                  TIMEOUT=str(service['environment']['TIMEOUT']),
+                  IMAGE_TAG='build-' + command('git','rev-parse','--short','HEAD') + '-' + uuid.uuid4().hex[:8])
     command('docker', 'compose', 'build', 'api', env={**os.environ, **config})
-    state = ROOT / 'work/active.json'
+    config['IMAGE_ID'] = command('docker','image','inspect','-f','{{.Id}}','commitsense:' + config['IMAGE_TAG'])
+    deploy(config, ROOT / 'work/active.json')
+
+
+def deploy(config, state):
     state.parent.mkdir(exist_ok=True)
     try:
         activate(config)
@@ -52,7 +63,9 @@ def main():
         else:
             command('docker', 'compose', 'stop', 'api')
         raise
-    state.write_text(json.dumps(config, indent=2), encoding='utf8')
+    tmp = state.with_suffix('.tmp')
+    tmp.write_text(json.dumps(config, indent=2), encoding='utf8')
+    tmp.replace(state)
 
 
 if __name__ == '__main__':

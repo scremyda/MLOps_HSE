@@ -97,6 +97,7 @@ FastAPI и pipeline используют общий адаптер. При пу�
 ```bash
 docker compose up -d mlflow
 docker compose build airflow
+export AIRFLOW_UID=$(id -u)
 export GIT_SHA=$(git rev-parse HEAD)
 export RUN_NAME=experiment01
 docker compose run --rm airflow

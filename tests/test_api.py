@@ -79,3 +79,11 @@ def test_malformed_header():
 def test_response_contract():
     schema = main.app.openapi()["paths"]["/predict"]["post"]
     assert "$ref" in schema["responses"]["200"]["content"]["application/json"]["schema"]
+
+
+def test_raw_limit_precedes_crlf_normalization(monkeypatch):
+    monkeypatch.setattr(main, 'generate', lambda *_: pytest.fail('Вызов для большого патча'))
+    diff = cases()[0]['diff']
+    diff += 'x' * (12288 - len(diff.encode()))
+    response = client.post('/predict', json={'diff': diff.replace('\n', '\r\n')})
+    assert response.status_code == 413

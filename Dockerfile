@@ -10,5 +10,6 @@ FROM base AS api
 COPY app app
 COPY prompts prompts
 COPY artifacts/replay.json artifacts/replay.json
+COPY artifacts/release.json artifacts/release.json
 EXPOSE 8000
 CMD ["python","-m","uvicorn","app.main:app","--host","0.0.0.0","--port","8000"]

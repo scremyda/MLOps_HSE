@@ -35,7 +35,10 @@ def main():
     command('docker', 'build', '-q', '--target', 'base', '-t', 'commitsense-base', '.')
     index = command('docker', 'run', '--rm', '-v', f'{ROOT}:/project:ro',
                     'commitsense-base', 'python', '-m', 'pipeline.release', '--select', sys.argv[1])
-    report = json.loads((ROOT / 'artifacts' / f'run{int(index)}.json').read_text('utf8'))
+    folder = ROOT / 'artifacts'
+    if sys.argv[1] == 'previous':
+        folder = folder / 'previous'
+    report = json.loads((folder / f'run{int(index)}.json').read_text('utf8'))
     p = report['params']
     manifest = subprocess.check_output(['docker','compose','exec','-T','ollama','cat',
         '/root/.ollama/models/manifests/registry.ollama.ai/library/' + p['model'].replace(':','/')], cwd=ROOT)

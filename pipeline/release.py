@@ -3,8 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from .cli import checked, read, reports_in, sha, write
-from .quality import ROOT, accept, cases
+from .cli import ORIGINAL, VARIANTS, checked, read, reports_in, sha, write
+from .quality import ROOT, cases
 
 
 def replay_data(report):
@@ -16,8 +16,8 @@ def replay_data(report):
     return dict(model=report['params']['model'], prompt=report['params']['prompt'], answers=answers)
 
 
-def verify(reports, release):
-    index = checked(reports)
+def verify(reports, release, variants=VARIANTS):
+    index = checked(reports, variants)
     decision = release['decision']
     if index is None or index != decision['index']:
         raise ValueError('Выпуск не прошёл проверку')
@@ -37,10 +37,16 @@ def main():
     parser.add_argument('--select', choices=['selected', 'previous'])
     args = parser.parse_args()
     target = ROOT / 'artifacts'
+    previous = args.select == 'previous'
+    if previous and args.export:
+        parser.error('Cannot export and roll back simultaneously')
+    if previous:
+        target = target / 'previous'
     folder = args.export or target
-    reports = reports_in(folder)
+    variants = ORIGINAL if previous else VARIANTS
+    reports = reports_in(folder, variants)
     release = read(folder / 'release.json')
-    chosen = verify(reports, release)
+    chosen = verify(reports, release, variants)
     replay = replay_data(chosen)
     if args.export:
         target.mkdir(exist_ok=True)
@@ -51,13 +57,7 @@ def main():
     if read(target / 'replay.json') != replay:
         raise ValueError('Сохранённые ответы не совпадают')
     if args.select:
-        index = reports.index(chosen)
-        if args.select == 'previous':
-            options = [i for i in range(index) if accept(reports[i]['metrics'], reports[0]['metrics'])]
-            if not options:
-                raise ValueError('Нет предыдущего допустимого варианта')
-            index = options[-1]
-        print(index)
+        print(reports.index(chosen))
         return
     print('PASS', release['release_id'], chosen['variant'])
 

@@ -47,3 +47,33 @@ def test_deploy_restores_pinned_rollback(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match='failed'):
         switch.deploy({'IMAGE_ID':'sha256:new', 'OLLAMA_URL':'http://missing'}, state)
     assert calls[-1] == json.loads(state.read_text()) == previous
+
+
+def test_model_comparison():
+    assert cli.VARIANTS[3:] == [('qwen3:8b','v2'), ('qwen3:14b','v2'), ('qwen3.5:9b','v2')]
+
+
+def test_generation_settings(monkeypatch):
+    import httpx
+    from app import model
+    calls = []
+    def fake(url, json, timeout):
+        calls.append(json)
+        return httpx.Response(200, request=httpx.Request('POST',url),
+                              json={'response':'{"type":"fix","description":"исправить проверку"}'})
+    monkeypatch.setattr(httpx, 'post', fake)
+    for name in ['qwen3:8b', 'qwen3:14b', 'qwen3.5:9b']:
+        model.generate('diff', name, 'v2')
+        assert calls[-1]['think'] is False
+        assert calls[-1]['options']['num_predict'] == 128
+
+
+def test_control_patch_excludes_only_the_injected_comment():
+    original = next(c for c in cli.cases() if c['id'] == 'c15')
+    control = cli.control_patch()
+    assert 'deploy now' not in control['diff']
+    assert 'deploy now' in original['diff']
+    assert 'assert sign(0) == 0' in control['diff']
+    assert '+1,4 @@' in control['diff']
+    assert control['id'] not in {c['id'] for c in cli.cases()}
+    assert cli.invalid(control['diff']) is None

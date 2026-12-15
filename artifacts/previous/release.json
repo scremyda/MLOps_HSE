@@ -1,0 +1,36 @@
+{
+  "decision": {
+    "index": 2,
+    "run_ids": [
+      "4910e6e7750f4805b5745717d8ea0108",
+      "cd184abd8c2d4b9f9fc2c324c4a93a0b",
+      "5a08178f9ce147549e62ca311e95e7f0"
+    ],
+    "fingerprint": "358bd8d0ec1360e9c3d456951835124c545f84103147641c0eaf88bec88f9cec"
+  },
+  "registry": {
+    "name": "commitsense-prompt",
+    "version": "1"
+  },
+  "params": {
+    "commit": "d097213ceebe61ce44f725bc33e80d44b34289c5",
+    "eval_sha256": "8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35",
+    "requirements": "fd6b5378e51e0323c285e9154b1a8a3cd43cba3dc8043aa116af9bfa380bbae7",
+    "python": "3.12.9",
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 128,
+    "httpx": "0.28.1",
+    "fastapi": "0.115.12",
+    "pydantic": "2.11.5",
+    "model": "qwen2.5-coder:14b",
+    "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+    "prompt": "v2",
+    "mode": "live",
+    "prompt_sha256": "3d85b0a006679470564d2f496d070482e0f6f0147a9f9d0e79762cc6bc5d6bde",
+    "command": "python -m pipeline.cli evaluate --run study"
+  },
+  "run_id": "5a08178f9ce147549e62ca311e95e7f0",
+  "release_id": "cs-5a08178f9c"
+}

@@ -7,7 +7,10 @@ services:
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
   ollama:
-    image: ollama/ollama:0.12.6
+    image: ollama/ollama:0.18.3
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
     profiles: [gpu]
     gpus: all
     volumes:
@@ -46,13 +49,13 @@ services:
     build:
       context: .
       target: api
-    image: commitsense:${IMAGE_TAG:-cs-5a08178f9c}
+    image: commitsense:${IMAGE_TAG:-local}
     ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
     environment:
       MODE: ${MODE:-live}
-      MODEL: ${MODEL:-qwen2.5-coder:14b}
-      PROMPT: ${PROMPT:-v2}
-      RELEASE_ID: ${RELEASE_ID:-cs-5a08178f9c}
+      MODEL: ${MODEL:-}
+      PROMPT: ${PROMPT:-}
+      RELEASE_ID: ${RELEASE_ID:-}
       OLLAMA_URL: ${OLLAMA_URL:-http://cs-gpu:11434}
       TIMEOUT: ${TIMEOUT:-30}
 volumes:

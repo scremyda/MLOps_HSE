@@ -1,0 +1,16 @@
+{
+  "model_versions": [
+    {
+      "name": "commitsense-prompt",
+      "version": "1",
+      "creation_timestamp": 1797711729199,
+      "last_updated_timestamp": 1797711729199,
+      "current_stage": "None",
+      "description": "Шаблон и параметры генерации CommitSense",
+      "source": "mlflow-artifacts:/1/5a08178f9ce147549e62ca311e95e7f0/artifacts/prompt",
+      "run_id": "5a08178f9ce147549e62ca311e95e7f0",
+      "status": "READY",
+      "run_link": ""
+    }
+  ]
+}

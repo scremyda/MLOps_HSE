@@ -13,11 +13,12 @@ from fastapi.responses import JSONResponse, Response
 from prometheus_client import Counter, Histogram, generate_latest, CONTENT_TYPE_LATEST
 from pydantic import BaseModel, ConfigDict
 
-from .model import MODEL, PROMPT, ROOT, digest, generate
+from .model import MANIFEST, MODEL, PROMPT, ROOT, digest, generate
 
 app = FastAPI(title="CommitSense")
 MODE = os.getenv("MODE", "live")
-RELEASE = os.getenv("RELEASE_ID", f"{MODEL}-{PROMPT}")
+is_selected = (MODEL, PROMPT) == (MANIFEST["params"]["model"], MANIFEST["params"]["prompt"])
+RELEASE = os.getenv("RELEASE_ID") or (MANIFEST["release_id"] if is_selected else f"{MODEL}-{PROMPT}")
 REPLAY = ROOT / "artifacts/replay.json"
 log = logging.getLogger("uvicorn.error")
 requests = Counter("commitsense_requests", "Prediction requests", ["status"])

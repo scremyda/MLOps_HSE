@@ -8,8 +8,9 @@ from pydantic import BaseModel, ConfigDict
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-MODEL = os.getenv("MODEL", "qwen2.5-coder:14b")
-PROMPT = os.getenv("PROMPT", "v2")
+MANIFEST = json.loads((ROOT / "artifacts/release.json").read_text("utf8"))
+MODEL = os.getenv("MODEL") or MANIFEST["params"]["model"]
+PROMPT = os.getenv("PROMPT") or MANIFEST["params"]["prompt"]
 OPTIONS = {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 128}
 TIMEOUT = float(os.getenv("TIMEOUT", "30"))
 
@@ -32,11 +33,17 @@ def digest(name):
     return next((m["digest"] for m in response.json()["models"] if m["name"] == name), None)
 
 
+def settings(name):
+    payload = {"model": name, "stream": False, "options": OPTIONS, "keep_alive": "10m"}
+    if name.startswith(("qwen3:", "qwen3.5:")):
+        payload["think"] = False
+    return payload
+
+
 def generate(diff, model=MODEL, version=PROMPT):
     response = httpx.post(URL + "/api/generate", json={
-        "model": model, "system": prompt(version), "prompt": diff,
-        "stream": False, "options": OPTIONS, "format": Answer.model_json_schema(),
-        "keep_alive": "10m", "truncate": False
+        **settings(model), "system": prompt(version), "prompt": diff,
+        "format": Answer.model_json_schema(), "truncate": False
     }, timeout=TIMEOUT)
     response.raise_for_status()
     data = response.json()

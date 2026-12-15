@@ -87,3 +87,11 @@ def test_raw_limit_precedes_crlf_normalization(monkeypatch):
     diff += 'x' * (12288 - len(diff.encode()))
     response = client.post('/predict', json={'diff': diff.replace('\n', '\r\n')})
     assert response.status_code == 413
+
+
+def test_default_config_matches_release():
+    from pipeline.cli import read
+    release = read(main.ROOT / 'artifacts/release.json')
+    assert main.MODEL == release['params']['model']
+    assert main.PROMPT == release['params']['prompt']
+    assert main.RELEASE == release['release_id']

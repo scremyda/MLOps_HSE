@@ -3,4 +3,5 @@
 !prompts/
 !requirements*.txt
 !artifacts/replay.json
+!artifacts/release.json
 **/__pycache__

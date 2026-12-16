@@ -99,9 +99,7 @@ def evaluate(folder):
                 raise ValueError('Incompatible retry')
         else:
             start = time.perf_counter()
-            warm = httpx.post(model.URL + '/api/generate', json={
-                **model.settings(name), 'prompt': 'Reply OK'}, timeout=300)
-            warm.raise_for_status()
+            model.warmup(name)
             warm_seconds = round(time.perf_counter() - start, 5)
             rows = [measure(c, name, version) for c in cases()]
             loaded = httpx.get(model.URL + '/api/ps').json()['models']

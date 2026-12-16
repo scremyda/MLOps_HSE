@@ -95,3 +95,20 @@ def test_default_config_matches_release():
     assert main.MODEL == release['params']['model']
     assert main.PROMPT == release['params']['prompt']
     assert main.RELEASE == release['release_id']
+
+def test_warmup_uses_serving_settings(monkeypatch):
+    from app import model
+    calls = []
+    class Response:
+        def raise_for_status(self):
+            calls.append('checked')
+
+    def post(url, **kw):
+        assert url == model.URL + '/api/generate'
+        assert kw['timeout'] == 300
+        assert kw['json'] == {**model.settings('qwen3:14b'), 'prompt': 'Reply OK'}
+        return Response()
+
+    monkeypatch.setattr(model.httpx, 'post', post)
+    model.warmup('qwen3:14b')
+    assert calls == ['checked']

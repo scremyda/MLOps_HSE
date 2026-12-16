@@ -40,6 +40,12 @@ def settings(name):
     return payload
 
 
+def warmup(name=MODEL):
+    response = httpx.post(URL + '/api/generate', json={
+        **settings(name), 'prompt': 'Reply OK'}, timeout=300)
+    response.raise_for_status()
+
+
 def generate(diff, model=MODEL, version=PROMPT):
     response = httpx.post(URL + "/api/generate", json={
         **settings(model), "system": prompt(version), "prompt": diff,

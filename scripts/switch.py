@@ -20,6 +20,8 @@ def activate(config):
     if command('docker', 'image', 'inspect', '-f', '{{.Id}}', image) != config['IMAGE_ID']:
         raise RuntimeError('Идентификатор образа изменился')
     command('docker', 'compose', 'up', '-d', '--no-build', 'api', env=env)
+    command('docker', 'compose', 'exec', '-T', 'api', 'python', '-c',
+            'from app.model import warmup; warmup()', env=env)
     result = command(sys.executable, 'tests/smoke.py', 'http://127.0.0.1:' + config['API_PORT'])
     data = json.loads(result)
     for key in ('MODEL', 'PROMPT', 'RELEASE_ID', 'MODE'):

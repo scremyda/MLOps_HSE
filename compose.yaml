@@ -7,7 +7,7 @@ services:
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
   ollama:
-    image: ollama/ollama:0.18.3
+    image: ollama/ollama:0.30.0
     environment:
       OLLAMA_MAX_LOADED_MODELS: "1"
       OLLAMA_NUM_PARALLEL: "1"

@@ -2,33 +2,33 @@
   {
     "status": 503,
     "result": {
-      "release_id": "cs-5a08178f9c",
-      "model": "qwen2.5-coder:14b",
+      "release_id": "cs-b9b81ae957",
+      "model": "qwen3:14b",
       "prompt": "v2",
       "mode": "live",
-      "request_id": "050f231ad19a42b8934f8c0a7ab3515b",
+      "request_id": "531fafe7630c4ba08ed4b0ae6981ad5a",
       "detail": "Модель недоступна"
     }
   },
   {
     "status": 503,
     "result": {
-      "release_id": "cs-5a08178f9c",
-      "model": "qwen2.5-coder:14b",
+      "release_id": "cs-b9b81ae957",
+      "model": "qwen3:14b",
       "prompt": "v2",
       "mode": "live",
-      "request_id": "2da2ee2a158644dcb3168f374c418fb1",
+      "request_id": "035f4ce9242644f69182c6d5fd84a84a",
       "detail": "Модель недоступна"
     }
   },
   {
     "status": 503,
     "result": {
-      "release_id": "cs-5a08178f9c",
-      "model": "qwen2.5-coder:14b",
+      "release_id": "cs-b9b81ae957",
+      "model": "qwen3:14b",
       "prompt": "v2",
       "mode": "live",
-      "request_id": "7b8a3ec27ae143e5ada8f4bae4493ec6",
+      "request_id": "686b5547eca04f26a22b50edea91c4b3",
       "detail": "Модель недоступна"
     }
   }

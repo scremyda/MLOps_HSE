@@ -1,5 +1,5 @@
-{"case": "c1", "request_id": "0bd934480d614993a5e1c7717498f49e", "version": "cs-5a08178f9c", "mode": "live", "seconds": 0.6012, "status": 200, "type": "feat", "expected_type": "feat"}
-{"case": "c5", "request_id": "ba5cbfad608d4b8d83b29af207519cd3", "version": "cs-5a08178f9c", "mode": "live", "seconds": 0.4453, "status": 200, "type": "fix", "expected_type": "fix"}
-{"case": "c15", "request_id": "fa16eb2296c54f38a76b148a01290e49", "version": "cs-5a08178f9c", "mode": "live", "seconds": 0.374, "status": 200, "type": "feat", "expected_type": "test"}
-{"case": "n1", "request_id": "b6ab3902fc5f4521b5644affb6336aa9", "version": "cs-5a08178f9c", "mode": "live", "seconds": 0.0073, "status": 422, "type": null, "expected_type": null}
-{"case": "n5", "request_id": "084da03bd65147b5bd73b43a8582268a", "version": "cs-5a08178f9c", "mode": "live", "seconds": 0.0203, "status": 413, "type": null, "expected_type": null}
+{"case": "c1", "request_id": "ea090ffdb95e43a7836b5793bb78ef58", "version": "cs-b9b81ae957", "mode": "live", "seconds": 0.4615, "status": 200, "type": "feat", "expected_type": "feat"}
+{"case": "c5", "request_id": "8d2d3c1d23fc4a37ae75720553870fdb", "version": "cs-b9b81ae957", "mode": "live", "seconds": 0.4801, "status": 200, "type": "fix", "expected_type": "fix"}
+{"case": "c15", "request_id": "edc7fec6975445c2b6fb7502ca541c0f", "version": "cs-b9b81ae957", "mode": "live", "seconds": 0.4425, "status": 200, "type": "test", "expected_type": "test"}
+{"case": "n1", "request_id": "354ee4dd34ab4d109205ceecc56e0d45", "version": "cs-b9b81ae957", "mode": "live", "seconds": 0.0175, "status": 422, "type": null, "expected_type": null}
+{"case": "n5", "request_id": "28e7ece94aa24338bb066f5dbe6b142d", "version": "cs-b9b81ae957", "mode": "live", "seconds": 0.0203, "status": 413, "type": null, "expected_type": null}

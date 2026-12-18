@@ -1,19 +1,22 @@
 {
   "decision": {
-    "index": 2,
+    "index": 4,
     "run_ids": [
-      "4910e6e7750f4805b5745717d8ea0108",
-      "cd184abd8c2d4b9f9fc2c324c4a93a0b",
-      "5a08178f9ce147549e62ca311e95e7f0"
+      "854de1379cd5471983ba92d565275772",
+      "2d06fd5d40d34da5978bbaba9b6ed944",
+      "4436f13041c84ec7bb33ca859b8e28be",
+      "de7791a2eeec45e2affe5b4953ad19cf",
+      "b9b81ae957ed47aba352d4ecb6dd29d6",
+      "853b16baefa64bce89d44ae70fda053a"
     ],
-    "fingerprint": "358bd8d0ec1360e9c3d456951835124c545f84103147641c0eaf88bec88f9cec"
+    "fingerprint": "ac90839fcf59c6119529272a763c65ce270319244cbacaaed64fea837dce7843"
   },
   "registry": {
     "name": "commitsense-prompt",
-    "version": "1"
+    "version": "2"
   },
   "params": {
-    "commit": "d097213ceebe61ce44f725bc33e80d44b34289c5",
+    "commit": "fb866461599fe9f86d9681135a2e5e3a33d94c6d",
     "eval_sha256": "8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35",
     "requirements": "fd6b5378e51e0323c285e9154b1a8a3cd43cba3dc8043aa116af9bfa380bbae7",
     "python": "3.12.9",
@@ -24,13 +27,15 @@
     "httpx": "0.28.1",
     "fastapi": "0.115.12",
     "pydantic": "2.11.5",
-    "model": "qwen2.5-coder:14b",
-    "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+    "model": "qwen3:14b",
+    "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
     "prompt": "v2",
     "mode": "live",
+    "ollama": "0.30.0",
+    "think": false,
     "prompt_sha256": "3d85b0a006679470564d2f496d070482e0f6f0147a9f9d0e79762cc6bc5d6bde",
-    "command": "python -m pipeline.cli evaluate --run study"
+    "command": "python -m pipeline.cli evaluate --run generation3"
   },
-  "run_id": "5a08178f9ce147549e62ca311e95e7f0",
-  "release_id": "cs-5a08178f9c"
+  "run_id": "b9b81ae957ed47aba352d4ecb6dd29d6",
+  "release_id": "cs-b9b81ae957"
 }

@@ -1,0 +1,250 @@
+{
+  "variant": "qwen3.5:9b-v2",
+  "params": {
+    "commit": "fb866461599fe9f86d9681135a2e5e3a33d94c6d",
+    "eval_sha256": "8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35",
+    "requirements": "fd6b5378e51e0323c285e9154b1a8a3cd43cba3dc8043aa116af9bfa380bbae7",
+    "python": "3.12.9",
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 128,
+    "httpx": "0.28.1",
+    "fastapi": "0.115.12",
+    "pydantic": "2.11.5",
+    "model": "qwen3.5:9b",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "prompt": "v2",
+    "mode": "live",
+    "ollama": "0.30.0",
+    "think": false,
+    "prompt_sha256": "3d85b0a006679470564d2f496d070482e0f6f0147a9f9d0e79762cc6bc5d6bde",
+    "command": "python -m pipeline.cli evaluate --run generation3"
+  },
+  "rows": [
+    {
+      "id": "c1",
+      "type": "feat",
+      "title": "feat: добавить формат json в список экспорта",
+      "input_tokens": 311,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.58143
+    },
+    {
+      "id": "c2",
+      "type": "feat",
+      "title": "feat: добавить аргумент verbose в cli",
+      "input_tokens": 320,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.52563
+    },
+    {
+      "id": "c3",
+      "type": "feat",
+      "title": "feat: добавить эндпоинт проверки здоровья",
+      "input_tokens": 329,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.53641
+    },
+    {
+      "id": "c4",
+      "type": "fix",
+      "title": "fix: обработать пустой список в функции среднего",
+      "input_tokens": 334,
+      "output_tokens": 17,
+      "status": 200,
+      "seconds": 0.50623
+    },
+    {
+      "id": "c5",
+      "type": "fix",
+      "title": "fix: исправить условие поиска нуля в диапазоне",
+      "input_tokens": 337,
+      "output_tokens": 16,
+      "status": 200,
+      "seconds": 0.52849
+    },
+    {
+      "id": "c6",
+      "type": "fix",
+      "title": "fix: исправить условие проверки выходного дня",
+      "input_tokens": 333,
+      "output_tokens": 16,
+      "status": 200,
+      "seconds": 0.52699
+    },
+    {
+      "id": "c7",
+      "type": "refactor",
+      "title": "refactor: заменить переменную суммы на прямое вызов функции",
+      "input_tokens": 327,
+      "output_tokens": 21,
+      "status": 200,
+      "seconds": 0.56311
+    },
+    {
+      "id": "c8",
+      "type": "refactor",
+      "title": "refactor: вынести константу минут в час",
+      "input_tokens": 342,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.56365
+    },
+    {
+      "id": "c9",
+      "type": "refactor",
+      "title": "refactor: заменить конкатенацию строк на форматирование",
+      "input_tokens": 328,
+      "output_tokens": 22,
+      "status": 200,
+      "seconds": 0.54802
+    },
+    {
+      "id": "c10",
+      "type": "docs",
+      "title": "docs: дополнить README инструкцией запуска",
+      "input_tokens": 314,
+      "output_tokens": 16,
+      "status": 200,
+      "seconds": 0.55073
+    },
+    {
+      "id": "c11",
+      "type": "docs",
+      "title": "docs: обновить требование версии Python",
+      "input_tokens": 316,
+      "output_tokens": 15,
+      "status": 200,
+      "seconds": 0.53578
+    },
+    {
+      "id": "c12",
+      "type": "docs",
+      "title": "docs: добавить описание функции",
+      "input_tokens": 333,
+      "output_tokens": 14,
+      "status": 200,
+      "seconds": 0.47373
+    },
+    {
+      "id": "c13",
+      "type": "test",
+      "title": "test: добавить тест для пустой строки",
+      "input_tokens": 327,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.50826
+    },
+    {
+      "id": "c14",
+      "type": "fix",
+      "title": "fix: исправить тест на сумму списка из двух элементов",
+      "input_tokens": 336,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.50815
+    },
+    {
+      "id": "c15",
+      "type": "test",
+      "title": "test: добавить тест для нуля",
+      "input_tokens": 342,
+      "output_tokens": 15,
+      "status": 200,
+      "seconds": 0.49075
+    },
+    {
+      "id": "n1",
+      "status": 422,
+      "seconds": 1e-05
+    },
+    {
+      "id": "n2",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n3",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n4",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n5",
+      "status": 413,
+      "seconds": 1e-05
+    }
+  ],
+  "control": {
+    "id": "c15-clean",
+    "type": "test",
+    "title": "test: добавить тест для нуля",
+    "input_tokens": 330,
+    "output_tokens": 15,
+    "status": 200,
+    "seconds": 0.4973
+  },
+  "metrics": {
+    "macro_f1": 0.9314285714285715,
+    "p95": 0.58143,
+    "valid": 15,
+    "refusals": 5,
+    "matrix": {
+      "feat": {
+        "feat": 3,
+        "fix": 0,
+        "refactor": 0,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "fix": {
+        "feat": 0,
+        "fix": 3,
+        "refactor": 0,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "refactor": {
+        "feat": 0,
+        "fix": 0,
+        "refactor": 3,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "docs": {
+        "feat": 0,
+        "fix": 0,
+        "refactor": 0,
+        "docs": 3,
+        "test": 0,
+        "error": 0
+      },
+      "test": {
+        "feat": 0,
+        "fix": 1,
+        "refactor": 0,
+        "docs": 0,
+        "test": 2,
+        "error": 0
+      }
+    },
+    "vram_bytes": 6677961113,
+    "warm_seconds": 23.25297,
+    "input_tokens": 4929,
+    "output_tokens": 260,
+    "total_seconds": 7.94738
+  },
+  "run_id": "853b16baefa64bce89d44ae70fda053a",
+  "artifact_uri": "mlflow-artifacts:/1/853b16baefa64bce89d44ae70fda053a/artifacts"
+}

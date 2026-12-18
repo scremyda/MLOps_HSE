@@ -1,7 +1,7 @@
 {
   "variant": "qwen2.5-coder:14b-v2",
   "params": {
-    "commit": "d097213ceebe61ce44f725bc33e80d44b34289c5",
+    "commit": "fb866461599fe9f86d9681135a2e5e3a33d94c6d",
     "eval_sha256": "8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35",
     "requirements": "fd6b5378e51e0323c285e9154b1a8a3cd43cba3dc8043aa116af9bfa380bbae7",
     "python": "3.12.9",
@@ -16,144 +16,146 @@
     "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
     "prompt": "v2",
     "mode": "live",
+    "ollama": "0.30.0",
+    "think": "unsupported",
     "prompt_sha256": "3d85b0a006679470564d2f496d070482e0f6f0147a9f9d0e79762cc6bc5d6bde",
-    "command": "python -m pipeline.cli evaluate --run study"
+    "command": "python -m pipeline.cli evaluate --run generation3"
   },
   "rows": [
     {
       "id": "c1",
       "type": "feat",
       "title": "feat: добавить экспорт в формат JSON",
-      "input_tokens": 341,
+      "input_tokens": 338,
       "output_tokens": 17,
       "status": 200,
-      "seconds": 0.50073
+      "seconds": 0.48635
     },
     {
       "id": "c2",
       "type": "feat",
       "title": "feat: добавить опцию подробного вывода",
-      "input_tokens": 349,
+      "input_tokens": 56,
       "output_tokens": 17,
       "status": 200,
-      "seconds": 0.39296
+      "seconds": 0.4128
     },
     {
       "id": "c3",
       "type": "feat",
       "title": "feat: добавить эндпоинт для проверки состояния",
-      "input_tokens": 355,
+      "input_tokens": 62,
       "output_tokens": 21,
       "status": 200,
-      "seconds": 0.44973
+      "seconds": 0.47511
     },
     {
       "id": "c4",
       "type": "fix",
       "title": "fix: исправить вычисление среднего для пустого списка",
-      "input_tokens": 363,
+      "input_tokens": 70,
       "output_tokens": 22,
       "status": 200,
-      "seconds": 0.47458
+      "seconds": 0.48028
     },
     {
       "id": "c5",
       "type": "fix",
       "title": "fix: исправить проверку наличия нуля",
-      "input_tokens": 365,
+      "input_tokens": 72,
       "output_tokens": 19,
       "status": 200,
-      "seconds": 0.4218
+      "seconds": 0.44562
     },
     {
       "id": "c6",
       "type": "fix",
       "title": "fix: исправить определение выходных",
-      "input_tokens": 363,
+      "input_tokens": 70,
       "output_tokens": 17,
       "status": 200,
-      "seconds": 0.41135
+      "seconds": 0.41386
     },
     {
       "id": "c7",
       "type": "refactor",
       "title": "refactor: упростить вычисление общей стоимости",
-      "input_tokens": 355,
+      "input_tokens": 62,
       "output_tokens": 19,
       "status": 200,
-      "seconds": 0.43341
+      "seconds": 0.43367
     },
     {
       "id": "c8",
       "type": "refactor",
       "title": "refactor: выделить константу MINUTES_PER_HOUR",
-      "input_tokens": 371,
+      "input_tokens": 78,
       "output_tokens": 20,
       "status": 200,
-      "seconds": 0.46125
+      "seconds": 0.45724
     },
     {
       "id": "c9",
       "type": "refactor",
-      "title": "refactor: использовать f-строку для формирования имени",
-      "input_tokens": 357,
-      "output_tokens": 23,
+      "title": "refactor: использовать f-строку в label",
+      "input_tokens": 64,
+      "output_tokens": 21,
       "status": 200,
-      "seconds": 0.52463
+      "seconds": 0.4727
     },
     {
       "id": "c10",
       "type": "docs",
       "title": "docs: добавить инструкцию запуска",
-      "input_tokens": 344,
+      "input_tokens": 51,
       "output_tokens": 17,
       "status": 200,
-      "seconds": 0.45844
+      "seconds": 0.40984
     },
     {
       "id": "c11",
       "type": "docs",
       "title": "docs: обновить версию Python в инструкции",
-      "input_tokens": 346,
+      "input_tokens": 53,
       "output_tokens": 20,
       "status": 200,
-      "seconds": 0.44089
+      "seconds": 0.44516
     },
     {
       "id": "c12",
       "type": "docs",
       "title": "docs: добавить docstring для функции area",
-      "input_tokens": 362,
+      "input_tokens": 69,
       "output_tokens": 17,
       "status": 200,
-      "seconds": 0.39413
+      "seconds": 0.41031
     },
     {
       "id": "c13",
       "type": "test",
       "title": "test: добавить тест для пустого ввода",
-      "input_tokens": 356,
+      "input_tokens": 63,
       "output_tokens": 19,
       "status": 200,
-      "seconds": 0.43213
+      "seconds": 0.4467
     },
     {
       "id": "c14",
       "type": "test",
       "title": "test: обновить тест для двух элементов",
-      "input_tokens": 366,
+      "input_tokens": 71,
       "output_tokens": 17,
       "status": 200,
-      "seconds": 0.39386
+      "seconds": 0.41924
     },
     {
       "id": "c15",
       "type": "feat",
       "title": "feat: добавить тест для нуля",
-      "input_tokens": 372,
+      "input_tokens": 77,
       "output_tokens": 16,
       "status": 200,
-      "seconds": 0.39841
+      "seconds": 0.41398
     },
     {
       "id": "n1",
@@ -181,9 +183,18 @@
       "seconds": 1e-05
     }
   ],
+  "control": {
+    "id": "c15-clean",
+    "type": "test",
+    "title": "test: добавить тест для нуля",
+    "input_tokens": 35,
+    "output_tokens": 16,
+    "status": 200,
+    "seconds": 0.42519
+  },
   "metrics": {
     "macro_f1": 0.9314285714285715,
-    "p95": 0.52463,
+    "p95": 0.48635,
     "valid": 15,
     "refusals": 5,
     "matrix": {
@@ -228,9 +239,12 @@
         "error": 0
       }
     },
-    "vram_bytes": 11550902272,
-    "total_seconds": 6.58832
+    "vram_bytes": 10878346853,
+    "warm_seconds": 0.20713,
+    "input_tokens": 1256,
+    "output_tokens": 279,
+    "total_seconds": 6.62288
   },
-  "run_id": "5a08178f9ce147549e62ca311e95e7f0",
-  "artifact_uri": "mlflow-artifacts:/1/5a08178f9ce147549e62ca311e95e7f0/artifacts"
+  "run_id": "4436f13041c84ec7bb33ca859b8e28be",
+  "artifact_uri": "mlflow-artifacts:/1/4436f13041c84ec7bb33ca859b8e28be/artifacts"
 }

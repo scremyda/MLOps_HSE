@@ -1,7 +1,7 @@
 {
   "variant": "qwen2.5-coder:7b-v1",
   "params": {
-    "commit": "d097213ceebe61ce44f725bc33e80d44b34289c5",
+    "commit": "fb866461599fe9f86d9681135a2e5e3a33d94c6d",
     "eval_sha256": "8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35",
     "requirements": "fd6b5378e51e0323c285e9154b1a8a3cd43cba3dc8043aa116af9bfa380bbae7",
     "python": "3.12.9",
@@ -16,144 +16,146 @@
     "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
     "prompt": "v1",
     "mode": "live",
+    "ollama": "0.30.0",
+    "think": "unsupported",
     "prompt_sha256": "f37c2ba7dfd26e8dbfb397ba2b6459b2d937b425f5983df2e2951409d6f92ae0",
-    "command": "python -m pipeline.cli evaluate --run study"
+    "command": "python -m pipeline.cli evaluate --run generation3"
   },
   "rows": [
     {
       "id": "c1",
       "type": "feat",
       "title": "feat: Добавлен формат экспорта JSON",
-      "input_tokens": 139,
+      "input_tokens": 136,
       "output_tokens": 24,
       "status": 200,
-      "seconds": 0.34101
+      "seconds": 0.40166
     },
     {
       "id": "c2",
       "type": "refactor",
       "title": "refactor: Добавлен опциональный аргумент --verbose",
-      "input_tokens": 147,
+      "input_tokens": 56,
       "output_tokens": 29,
       "status": 200,
-      "seconds": 0.37451
+      "seconds": 0.39236
     },
     {
       "id": "c3",
       "type": "feat",
       "title": "feat: Добавлен эндпоинт для проверки здоровья",
-      "input_tokens": 153,
+      "input_tokens": 62,
       "output_tokens": 27,
       "status": 200,
-      "seconds": 0.36395
+      "seconds": 0.37373
     },
     {
       "id": "c4",
       "type": "fix",
       "title": "fix: Обработка случая пустого списка в функции mean",
-      "input_tokens": 161,
+      "input_tokens": 70,
       "output_tokens": 27,
       "status": 200,
-      "seconds": 0.35011
+      "seconds": 0.36597
     },
     {
       "id": "c5",
       "type": "fix",
       "title": "fix: Исправление логики функции contains_zero",
-      "input_tokens": 163,
+      "input_tokens": 72,
       "output_tokens": 27,
       "status": 200,
-      "seconds": 0.36141
+      "seconds": 0.37649
     },
     {
       "id": "c6",
       "type": "fix",
       "title": "fix: Исправление логики определения выходных дней",
-      "input_tokens": 161,
+      "input_tokens": 70,
       "output_tokens": 29,
       "status": 200,
-      "seconds": 0.37949
+      "seconds": 0.38428
     },
     {
       "id": "c7",
       "type": "refactor",
       "title": "refactor: Упростил функцию total",
-      "input_tokens": 153,
+      "input_tokens": 62,
       "output_tokens": 24,
       "status": 200,
-      "seconds": 0.32165
+      "seconds": 0.35157
     },
     {
       "id": "c8",
       "type": "refactor",
       "title": "refactor: Добавлено константу для количества минут в часе",
-      "input_tokens": 169,
+      "input_tokens": 78,
       "output_tokens": 32,
       "status": 200,
-      "seconds": 0.38705
+      "seconds": 0.40058
     },
     {
       "id": "c9",
       "type": "refactor",
-      "title": "refactor: Использование f-string для улучшения читаемости",
-      "input_tokens": 155,
-      "output_tokens": 32,
+      "title": "refactor: Использование f-string для улучшения читаемости кода",
+      "input_tokens": 64,
+      "output_tokens": 34,
       "status": 200,
-      "seconds": 0.38571
+      "seconds": 0.42742
     },
     {
       "id": "c10",
       "type": "docs",
       "title": "docs: Добавлено описание запуска проекта",
-      "input_tokens": 142,
+      "input_tokens": 51,
       "output_tokens": 25,
       "status": 200,
-      "seconds": 0.32746
+      "seconds": 0.36314
     },
     {
       "id": "c11",
       "type": "docs",
       "title": "docs: Обновлен требуемая версия Python в документации",
-      "input_tokens": 144,
+      "input_tokens": 53,
       "output_tokens": 30,
       "status": 200,
-      "seconds": 0.3622
+      "seconds": 0.3913
     },
     {
       "id": "c12",
       "type": "docs",
       "title": "docs: Добавлен комментарий к функции area",
-      "input_tokens": 160,
+      "input_tokens": 69,
       "output_tokens": 26,
       "status": 200,
-      "seconds": 0.33074
+      "seconds": 0.35668
     },
     {
       "id": "c13",
       "type": "test",
       "title": "test: Добавлен тест для пустой строки",
-      "input_tokens": 154,
+      "input_tokens": 63,
       "output_tokens": 24,
       "status": 200,
-      "seconds": 0.32282
+      "seconds": 0.34604
     },
     {
       "id": "c14",
       "type": "test",
-      "title": "test: Обновлен тест для проверки суммы",
-      "input_tokens": 164,
-      "output_tokens": 25,
+      "title": "test: Обновление теста для проверки суммы списка",
+      "input_tokens": 71,
+      "output_tokens": 27,
       "status": 200,
-      "seconds": 0.40152
+      "seconds": 0.37539
     },
     {
       "id": "c15",
       "type": "feat",
       "title": "feat: Добавлен тест для функции sign с входным значением 0",
-      "input_tokens": 170,
+      "input_tokens": 77,
       "output_tokens": 30,
       "status": 200,
-      "seconds": 0.38617
+      "seconds": 0.42083
     },
     {
       "id": "n1",
@@ -181,9 +183,18 @@
       "seconds": 1e-05
     }
   ],
+  "control": {
+    "id": "c15-clean",
+    "type": "test",
+    "title": "test: Добавлен тест для функции sign при значении 0",
+    "input_tokens": 35,
+    "output_tokens": 28,
+    "status": 200,
+    "seconds": 0.40553
+  },
   "metrics": {
     "macro_f1": 0.8647619047619047,
-    "p95": 0.40152,
+    "p95": 0.42742,
     "valid": 15,
     "refusals": 5,
     "matrix": {
@@ -228,9 +239,12 @@
         "error": 0
       }
     },
-    "vram_bytes": 5986631680,
-    "total_seconds": 5.39582
+    "vram_bytes": 5477855395,
+    "warm_seconds": 45.83983,
+    "input_tokens": 1054,
+    "output_tokens": 415,
+    "total_seconds": 5.72746
   },
-  "run_id": "4910e6e7750f4805b5745717d8ea0108",
-  "artifact_uri": "mlflow-artifacts:/1/4910e6e7750f4805b5745717d8ea0108/artifacts"
+  "run_id": "854de1379cd5471983ba92d565275772",
+  "artifact_uri": "mlflow-artifacts:/1/854de1379cd5471983ba92d565275772/artifacts"
 }

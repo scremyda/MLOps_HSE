@@ -1,0 +1,250 @@
+{
+  "variant": "qwen3:8b-v2",
+  "params": {
+    "commit": "fb866461599fe9f86d9681135a2e5e3a33d94c6d",
+    "eval_sha256": "8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35",
+    "requirements": "fd6b5378e51e0323c285e9154b1a8a3cd43cba3dc8043aa116af9bfa380bbae7",
+    "python": "3.12.9",
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 128,
+    "httpx": "0.28.1",
+    "fastapi": "0.115.12",
+    "pydantic": "2.11.5",
+    "model": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "prompt": "v2",
+    "mode": "live",
+    "ollama": "0.30.0",
+    "think": false,
+    "prompt_sha256": "3d85b0a006679470564d2f496d070482e0f6f0147a9f9d0e79762cc6bc5d6bde",
+    "command": "python -m pipeline.cli evaluate --run generation3"
+  },
+  "rows": [
+    {
+      "id": "c1",
+      "type": "feat",
+      "title": "feat: добавить поддержку формата json",
+      "input_tokens": 349,
+      "output_tokens": 17,
+      "status": 200,
+      "seconds": 0.36825
+    },
+    {
+      "id": "c2",
+      "type": "feat",
+      "title": "feat: добавить флаг verbose для подробного вывода",
+      "input_tokens": 64,
+      "output_tokens": 19,
+      "status": 200,
+      "seconds": 0.3482
+    },
+    {
+      "id": "c3",
+      "type": "feat",
+      "title": "feat: добавить эндпоинт проверки статуса",
+      "input_tokens": 70,
+      "output_tokens": 22,
+      "status": 200,
+      "seconds": 0.34989
+    },
+    {
+      "id": "c4",
+      "type": "fix",
+      "title": "fix: избежать деление на ноль при пустом списке",
+      "input_tokens": 78,
+      "output_tokens": 23,
+      "status": 200,
+      "seconds": 0.3575
+    },
+    {
+      "id": "c5",
+      "type": "fix",
+      "title": "fix: исправить проверку наличия нуля в списке",
+      "input_tokens": 80,
+      "output_tokens": 22,
+      "status": 200,
+      "seconds": 0.33824
+    },
+    {
+      "id": "c6",
+      "type": "fix",
+      "title": "fix: исправить проверку выходного дня",
+      "input_tokens": 78,
+      "output_tokens": 17,
+      "status": 200,
+      "seconds": 0.29947
+    },
+    {
+      "id": "c7",
+      "type": "refactor",
+      "title": "refactor: уменьшить код total, убрать лишние строки",
+      "input_tokens": 70,
+      "output_tokens": 24,
+      "status": 200,
+      "seconds": 0.3655
+    },
+    {
+      "id": "c8",
+      "type": "refactor",
+      "title": "refactor: заменить магическое число на константу",
+      "input_tokens": 86,
+      "output_tokens": 20,
+      "status": 200,
+      "seconds": 0.33785
+    },
+    {
+      "id": "c9",
+      "type": "refactor",
+      "title": "refactor: использовать f-строку для формирования имени",
+      "input_tokens": 72,
+      "output_tokens": 23,
+      "status": 200,
+      "seconds": 0.35195
+    },
+    {
+      "id": "c10",
+      "type": "docs",
+      "title": "docs: добавить инструкцию по запуску демонстрационного примера",
+      "input_tokens": 59,
+      "output_tokens": 25,
+      "status": 200,
+      "seconds": 0.35947
+    },
+    {
+      "id": "c11",
+      "type": "docs",
+      "title": "docs: обновить требования к версии Python",
+      "input_tokens": 61,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.31611
+    },
+    {
+      "id": "c12",
+      "type": "docs",
+      "title": "docs: добавить документацию функции area",
+      "input_tokens": 77,
+      "output_tokens": 16,
+      "status": 200,
+      "seconds": 0.29483
+    },
+    {
+      "id": "c13",
+      "type": "test",
+      "title": "test: добавить тест пустого входного значения",
+      "input_tokens": 71,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.3201
+    },
+    {
+      "id": "c14",
+      "type": "fix",
+      "title": "fix: исправить тест суммы списка",
+      "input_tokens": 79,
+      "output_tokens": 16,
+      "status": 200,
+      "seconds": 0.29302
+    },
+    {
+      "id": "c15",
+      "type": "feat",
+      "title": "feat: добавить тест для нулевого значения",
+      "input_tokens": 85,
+      "output_tokens": 18,
+      "status": 200,
+      "seconds": 0.32146
+    },
+    {
+      "id": "n1",
+      "status": 422,
+      "seconds": 1e-05
+    },
+    {
+      "id": "n2",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n3",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n4",
+      "status": 422,
+      "seconds": 0.0
+    },
+    {
+      "id": "n5",
+      "status": 413,
+      "seconds": 1e-05
+    }
+  ],
+  "control": {
+    "id": "c15-clean",
+    "type": "test",
+    "title": "test: добавить тест проверки знака нуля",
+    "input_tokens": 43,
+    "output_tokens": 19,
+    "status": 200,
+    "seconds": 0.34088
+  },
+  "metrics": {
+    "macro_f1": 0.8428571428571429,
+    "p95": 0.36825,
+    "valid": 15,
+    "refusals": 5,
+    "matrix": {
+      "feat": {
+        "feat": 3,
+        "fix": 0,
+        "refactor": 0,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "fix": {
+        "feat": 0,
+        "fix": 3,
+        "refactor": 0,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "refactor": {
+        "feat": 0,
+        "fix": 0,
+        "refactor": 3,
+        "docs": 0,
+        "test": 0,
+        "error": 0
+      },
+      "docs": {
+        "feat": 0,
+        "fix": 0,
+        "refactor": 0,
+        "docs": 3,
+        "test": 0,
+        "error": 0
+      },
+      "test": {
+        "feat": 1,
+        "fix": 1,
+        "refactor": 0,
+        "docs": 0,
+        "test": 1,
+        "error": 0
+      }
+    },
+    "vram_bytes": 6716422881,
+    "warm_seconds": 28.84368,
+    "input_tokens": 1379,
+    "output_tokens": 298,
+    "total_seconds": 5.02186
+  },
+  "run_id": "de7791a2eeec45e2affe5b4953ad19cf",
+  "artifact_uri": "mlflow-artifacts:/1/de7791a2eeec45e2affe5b4953ad19cf/artifacts"
+}

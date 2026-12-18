@@ -1,34 +1,34 @@
 {
-  "model": "qwen2.5-coder:14b",
+  "model": "qwen3:14b",
   "prompt": "v2",
   "answers": {
     "89b112f1cb0e74e37894a8f22f0771d7bde14ea605d432d577425fa96af6b3ad": {
       "type": "feat",
-      "title": "feat: добавить экспорт в формат JSON"
+      "title": "feat: добавить формат json в список поддерживаемых"
     },
     "7ed5201caccf8e77c38f9c0112502b5e933cbfb1e35c066c857d136174a20265": {
       "type": "feat",
-      "title": "feat: добавить опцию подробного вывода"
+      "title": "feat: добавить флаг --verbose для подробного вывода"
     },
     "d0227007b3854146e867dbf0659bb254cfbdb46ece1074d1a5b6f2c7ccddf600": {
       "type": "feat",
-      "title": "feat: добавить эндпоинт для проверки состояния"
+      "title": "feat: добавить эндпоинт проверки состояния"
     },
     "24bdecd44ee03d1de18ab23f72992c9df11d68e091ffe0571fa68881be47fe2e": {
       "type": "fix",
-      "title": "fix: исправить вычисление среднего для пустого списка"
+      "title": "fix: исправить деление на ноль при пустом списке"
     },
     "e0a2e14a38a12363a5fc66bdba87fe106ea29d1cfb681d4c61205cbee1adf016": {
       "type": "fix",
-      "title": "fix: исправить проверку наличия нуля"
+      "title": "fix: исправить проверку на ноль в списке"
     },
     "f470e0cdc92924ecdcedcadaf7dbe531baf66bb4486acf9dd1851d5237d7879b": {
       "type": "fix",
-      "title": "fix: исправить определение выходных"
+      "title": "fix: исправить условие проверки выходного дня"
     },
     "128a9b32881a362d8374724112970c23c168b7c98a07f40433b4552a980d3943": {
       "type": "refactor",
-      "title": "refactor: упростить вычисление общей стоимости"
+      "title": "refactor: удалить промежуточную переменную суммы"
     },
     "fcdd94cf917ce226ca6632ee7de03189d90e39dd4b78b640a0d049ac5e5e8081": {
       "type": "refactor",
@@ -36,31 +36,31 @@
     },
     "e4cd9750483e6d8c4fc6cce531f0ae86885fc31f826c9073c0e8760bc0f2a08d": {
       "type": "refactor",
-      "title": "refactor: использовать f-строку для формирования имени"
+      "title": "refactor: исправить форматирование строки с использованием f-строки"
     },
     "29eadc5d321f6920ad478f892da5d6432ef16e8149973fd1437f053bbc3e9386": {
       "type": "docs",
-      "title": "docs: добавить инструкцию запуска"
+      "title": "docs: добавить инструкцию по запуску demo"
     },
     "e11fe646c04d923d325436f8a340f7ed6de225113ab252e485114aa0ffcdb172": {
       "type": "docs",
-      "title": "docs: обновить версию Python в инструкции"
+      "title": "docs: обновить требуемую версию Python"
     },
     "7ec0a3f30c3e77125040d344ea1b7379d9ef64b90891f123c63370303de3e624": {
       "type": "docs",
-      "title": "docs: добавить docstring для функции area"
+      "title": "docs: добавить описание функции area"
     },
     "157a1c6b856bbdfca48ed9a7eb4801b83b9e2f6b29d4fa0e5d69a8744b054ce7": {
       "type": "test",
-      "title": "test: добавить тест для пустого ввода"
+      "title": "test: добавить тест для пустой строки"
     },
     "9e8664b0fa8e98415c0a4b209fce66b28e5bd13e9053cfa8ba732c4ef7637cfd": {
       "type": "test",
-      "title": "test: обновить тест для двух элементов"
+      "title": "test: изменить тест на сумму списка из двух элементов"
     },
     "83d425355cd00230d56b8d35cae3a6756aa38712b9cd5aea8ab82be67b69efdd": {
-      "type": "feat",
-      "title": "feat: добавить тест для нуля"
+      "type": "test",
+      "title": "test: добавить тест для проверки sign(0)"
     }
   }
 }

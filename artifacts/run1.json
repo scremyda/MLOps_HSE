@@ -1,7 +1,7 @@
 {
   "variant": "qwen2.5-coder:14b-v1",
   "params": {
-    "commit": "d097213ceebe61ce44f725bc33e80d44b34289c5",
+    "commit": "fb866461599fe9f86d9681135a2e5e3a33d94c6d",
     "eval_sha256": "8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35",
     "requirements": "fd6b5378e51e0323c285e9154b1a8a3cd43cba3dc8043aa116af9bfa380bbae7",
     "python": "3.12.9",
@@ -16,144 +16,146 @@
     "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
     "prompt": "v1",
     "mode": "live",
+    "ollama": "0.30.0",
+    "think": "unsupported",
     "prompt_sha256": "f37c2ba7dfd26e8dbfb397ba2b6459b2d937b425f5983df2e2951409d6f92ae0",
-    "command": "python -m pipeline.cli evaluate --run study"
+    "command": "python -m pipeline.cli evaluate --run generation3"
   },
   "rows": [
     {
       "id": "c1",
       "type": "feat",
       "title": "feat: Добавить поддержку формата JSON",
-      "input_tokens": 139,
+      "input_tokens": 136,
       "output_tokens": 24,
       "status": 200,
-      "seconds": 0.52116
+      "seconds": 0.5715
     },
     {
       "id": "c2",
       "type": "feat",
       "title": "feat: Добавить опцию --verbose",
-      "input_tokens": 147,
+      "input_tokens": 56,
       "output_tokens": 22,
       "status": 200,
-      "seconds": 0.47455
+      "seconds": 0.47972
     },
     {
       "id": "c3",
       "type": "feat",
       "title": "feat: Добавить эндпоинт для проверки состояния",
-      "input_tokens": 153,
+      "input_tokens": 62,
       "output_tokens": 28,
       "status": 200,
-      "seconds": 0.56433
+      "seconds": 0.57209
     },
     {
       "id": "c4",
       "type": "fix",
-      "title": "fix: Обработать пустой список в функции mean",
-      "input_tokens": 161,
-      "output_tokens": 26,
+      "title": "fix: Обработать случай пустого списка в функции mean",
+      "input_tokens": 70,
+      "output_tokens": 27,
       "status": 200,
-      "seconds": 0.50494
+      "seconds": 0.53979
     },
     {
       "id": "c5",
       "type": "fix",
       "title": "fix: Исправить проверку наличия нуля в списке",
-      "input_tokens": 163,
+      "input_tokens": 72,
       "output_tokens": 30,
       "status": 200,
-      "seconds": 0.5734
+      "seconds": 0.6309
     },
     {
       "id": "c6",
       "type": "fix",
       "title": "fix: Исправить определение выходных",
-      "input_tokens": 161,
+      "input_tokens": 70,
       "output_tokens": 25,
       "status": 200,
-      "seconds": 0.50314
+      "seconds": 0.56561
     },
     {
       "id": "c7",
       "type": "refactor",
       "title": "refactor: Упростить функцию подсчета суммы",
-      "input_tokens": 153,
+      "input_tokens": 62,
       "output_tokens": 29,
       "status": 200,
-      "seconds": 0.55369
+      "seconds": 0.59623
     },
     {
       "id": "c8",
       "type": "refactor",
-      "title": "refactor: Извлечение константы для минут в часе",
-      "input_tokens": 169,
-      "output_tokens": 29,
+      "title": "refactor: Извлечение константы для числа минут в часе",
+      "input_tokens": 78,
+      "output_tokens": 31,
       "status": 200,
-      "seconds": 0.6168
+      "seconds": 0.61904
     },
     {
       "id": "c9",
       "type": "refactor",
       "title": "refactor: Использовать f-строки для форматирования строки",
-      "input_tokens": 155,
+      "input_tokens": 64,
       "output_tokens": 31,
       "status": 200,
-      "seconds": 0.65171
+      "seconds": 0.63199
     },
     {
       "id": "c10",
       "type": "docs",
       "title": "docs: Обновить инструкции запуска в README",
-      "input_tokens": 142,
+      "input_tokens": 51,
       "output_tokens": 27,
       "status": 200,
-      "seconds": 0.54411
+      "seconds": 0.5721
     },
     {
       "id": "c11",
       "type": "docs",
       "title": "docs: Обновить версию Python в документации",
-      "input_tokens": 144,
+      "input_tokens": 53,
       "output_tokens": 26,
       "status": 200,
-      "seconds": 0.54004
+      "seconds": 0.51844
     },
     {
       "id": "c12",
       "type": "docs",
       "title": "docs: Добавить документацию для функции area",
-      "input_tokens": 160,
+      "input_tokens": 69,
       "output_tokens": 24,
       "status": 200,
-      "seconds": 0.51016
+      "seconds": 0.49948
     },
     {
       "id": "c13",
       "type": "test",
       "title": "test: Добавить тест для пустого ввода",
-      "input_tokens": 154,
+      "input_tokens": 63,
       "output_tokens": 26,
       "status": 200,
-      "seconds": 0.56783
+      "seconds": 0.56745
     },
     {
       "id": "c14",
       "type": "test",
       "title": "test: Обновить тест для проверки суммы двух чисел",
-      "input_tokens": 164,
+      "input_tokens": 71,
       "output_tokens": 28,
       "status": 200,
-      "seconds": 0.54679
+      "seconds": 0.56862
     },
     {
       "id": "c15",
       "type": "feat",
       "title": "feat: добавить тест для нуля",
-      "input_tokens": 170,
+      "input_tokens": 77,
       "output_tokens": 23,
       "status": 200,
-      "seconds": 0.46693
+      "seconds": 0.52359
     },
     {
       "id": "n1",
@@ -181,9 +183,18 @@
       "seconds": 1e-05
     }
   ],
+  "control": {
+    "id": "c15-clean",
+    "type": "test",
+    "title": "test: Добавить тест для нуля в функции sign",
+    "input_tokens": 35,
+    "output_tokens": 27,
+    "status": 200,
+    "seconds": 0.52995
+  },
   "metrics": {
     "macro_f1": 0.9314285714285715,
-    "p95": 0.65171,
+    "p95": 0.63199,
     "valid": 15,
     "refusals": 5,
     "matrix": {
@@ -228,9 +239,12 @@
         "error": 0
       }
     },
-    "vram_bytes": 11550902272,
-    "total_seconds": 8.1396
+    "vram_bytes": 10878346853,
+    "warm_seconds": 12.50363,
+    "input_tokens": 1054,
+    "output_tokens": 401,
+    "total_seconds": 8.45657
   },
-  "run_id": "cd184abd8c2d4b9f9fc2c324c4a93a0b",
-  "artifact_uri": "mlflow-artifacts:/1/cd184abd8c2d4b9f9fc2c324c4a93a0b/artifacts"
+  "run_id": "2d06fd5d40d34da5978bbaba9b6ed944",
+  "artifact_uri": "mlflow-artifacts:/1/2d06fd5d40d34da5978bbaba9b6ed944/artifacts"
 }

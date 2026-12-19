@@ -1,14 +1,14 @@
-# Паспорт CommitSense 1.0
+# Паспорт CommitSense 2.0
 
 **Задача.** Разработчик передаёт подготовленный Git diff и получает тип и русский заголовок коммита. Путь А — локальная языковая модель. Для выполнения используется Ollama, а для демонстрации без GPU предусмотрено явное воспроизведение сохранённых ответов.
 
-**Версия.** [Репозиторий](https://github.com/scremyda/MLOps_HSE) · [код эксперимента 9b5d74c](https://github.com/scremyda/MLOps_HSE/commit/9b5d74c5e521e94d7d464ca0fc0f9c12603f29d9) · [манифест выпуска cs-5a08178f9c](artifacts/release.json). В отчётах MLflow сохранён исходный SHA запуска. Ссылка выше ведёт на тот же код оценки в текущей истории Git. Сборка сервиса с проверками и мониторингом — 63f63a9.
+**Версия.** [Репозиторий](https://github.com/scremyda/MLOps_HSE) · [код эксперимента fb86646](https://github.com/scremyda/MLOps_HSE/commit/fb866461599fe9f86d9681135a2e5e3a33d94c6d) · [манифест выпуска cs-b9b81ae957](artifacts/release.json).
 
 ## Данные и среда
 
 - [Eval v1](eval/cases.jsonl), SHA-256 `8b72fdfbdf767ec73a13b3c2568cd04e23e375499081bcc67cb62234fcf29c35`. Собственные синтетические патчи. 10 обычных, 5 пограничных, 5 невалидных. Данные зафиксированы в Git, внешняя подготовка не нужна.
-- Windows, Docker Desktop с WSL 2, NVIDIA RTX 5070 Ti, 16 ГиБ. Airflow 2.10.5, Python 3.12.9 в задаче оценки, FastAPI 0.115.12, Pydantic 2.11.5, HTTPX 0.28.1, MLflow 2.22.1, Ollama 0.12.6. [Зависимости](requirements.txt), [контейнеры](compose.yaml).
-- [7B](https://ollama.com/library/qwen2.5-coder:7b) `dae161e27b0e`, [14B](https://ollama.com/library/qwen2.5-coder:14b) `9ec8897f747e`, обе Q4_K_M. Параметры и полные хеши записаны в каждом отчёте. [Базовая инструкция](prompts/v1.txt) и [уточнённая](prompts/v2.txt). Температура 0, seed 42. Между версиями движка и видеокартами побитовое совпадение не гарантируется.
+- Windows, Docker Desktop с WSL 2, NVIDIA RTX 5070 Ti, 16 ГиБ. Airflow 2.10.5, Python 3.12.9 в задаче оценки, FastAPI 0.115.12, Pydantic 2.11.5, HTTPX 0.28.1, MLflow 2.22.1, Ollama 0.30.0. [Зависимости](requirements.txt), [контейнеры](compose.yaml).
+- [qwen2.5-coder:7b](https://ollama.com/library/qwen2.5-coder:7b) `dae161e27b0e`, [qwen2.5-coder:14b](https://ollama.com/library/qwen2.5-coder:14b) `9ec8897f747e`, [qwen3:8b](https://ollama.com/library/qwen3:8b) `500a1f067a9f`, [qwen3:14b](https://ollama.com/library/qwen3:14b) `bdbd181c33f2`, [qwen3.5:9b](https://ollama.com/library/qwen3.5:9b) `56671c2ab938`. Для Qwen3 и Qwen3.5 отключён режим рассуждений. Параметры и полные хеши записаны в каждом отчёте. [Базовая инструкция](prompts/v1.txt) и [уточнённая](prompts/v2.txt). Температура 0, seed 42. Между версиями движка и видеокартами побитовое совпадение не гарантируется.
 
 ## Качество и MLflow
 
@@ -16,26 +16,29 @@
 
 | Конфигурация | Run ID и отчёт | Macro-F1 | p95 |
 |---|---|---:|---:|
-| Baseline 7B v1 | [4910e6e7750f4805b5745717d8ea0108](artifacts/run0.json) | 0,865 | 0,402 с |
-| 14B v1 | [cd184abd8c2d4b9f9fc2c324c4a93a0b](artifacts/run1.json) | 0,931 | 0,652 с |
-| Выпуск 14B v2 | [5a08178f9ce147549e62ca311e95e7f0](artifacts/run2.json) | 0,931 | 0,525 с |
+| qwen2.5-coder:7b v1 | [854de1379cd5471983ba92d565275772](artifacts/run0.json) | 0,865 | 0,427 с |
+| qwen2.5-coder:14b v1 | [2d06fd5d40d34da5978bbaba9b6ed944](artifacts/run1.json) | 0,931 | 0,632 с |
+| qwen2.5-coder:14b v2 | [4436f13041c84ec7bb33ca859b8e28be](artifacts/run2.json) | 0,931 | 0,486 с |
+| qwen3:8b v2 | [de7791a2eeec45e2affe5b4953ad19cf](artifacts/run3.json) | 0,843 | 0,368 с |
+| qwen3:14b v2 | [b9b81ae957ed47aba352d4ecb6dd29d6](artifacts/run4.json) | 1,000 | 0,616 с |
+| qwen3.5:9b v2 | [853b16baefa64bce89d44ae70fda053a](artifacts/run5.json) | 0,931 | 0,581 с |
 
-Порог macro-F1 ≥ 0,75 без регрессии относительно 7B. Все 15 заголовков должны соответствовать формату, пять невалидных входов — отклоняться, p95 после прогрева ≤ 10 с. У двух вариантов 14B одинаковый F1, выбран меньший p95. [Registry](artifacts/registry.json) содержит commitsense-prompt версии 1 со статусом READY и ссылкой на run. Артефакты промпта — template.txt и config.json. Версия Registry и номер шаблона различаются.
+Порог macro-F1 ≥ 0,75 без регрессии относительно 7B. Все 15 заголовков должны соответствовать формату, пять невалидных входов должны отклоняться, p95 после прогрева ≤ 10 с. Только Qwen3 14B верно определила тип всех 15 изменений. Qwen3.5 9B ошиблась один раз и заняла на 3,86 ГиБ меньше видеопамяти. [Registry](artifacts/registry.json) содержит commitsense-prompt версии 2 со статусом READY и ссылкой на запуск. В Registry сохраняются template.txt и config.json.
 
-Две ошибки — флаг --verbose принят за рефакторинг в c2, а изменение теста названо новой функцией в c15. [Разбор и оценка заголовков](eval/results.md). Бюджет — 48 обращений с прогревами, 10,76 ГиБ для 14B по данным Ollama, без внешних платежей.
+[Разбор и оценка заголовков](eval/results.md). Бюджет эксперимента составил 102 обращения к локальным моделям с учётом прогревов и парной проверки c15. Внешних платежей за генерацию нет.
 
 ## Pipeline и выпуск
 
-DAG [commitsense_release](dags/commitsense_release.py) выполняет prepare → evaluate → validate → publish. В work/RUN_NAME появляются inputs.json, run0–2.json, decision.json и после допуска release.json. При ошибке оценка повторяется один раз. Отчёты успешно завершённых запусков сохраняются.
+DAG [commitsense_release](dags/commitsense_release.py) выполняет prepare → evaluate → validate → publish. В work/RUN_NAME появляются inputs.json, run0–5.json, decision.json и после допуска release.json. При ошибке оценка повторяется один раз. Отчёты успешно завершённых запусков сохраняются.
 
-- [Успех](artifacts/dag-successful.log) занял 86,97 с. [Повтор](artifacts/dag-retry.log) с теми же входами занял 4,21 с без повторной регистрации.
+- [Успех](artifacts/dag-successful.log) занял 168,60 с. [Повтор](artifacts/dag-retry.log) с теми же входами занял 4,37 с без повторной регистрации.
 - [Учебный отказ](artifacts/dag-blocked.log) имитирует отсутствие ответов. validate завершился ошибкой, publish не запускался.
-- Docker-тег `commitsense:cs-5a08178f9c`. Основной маршрут POST /predict, состояние и версия через GET /health, /ready, /version. Проверка — [smoke-test](tests/smoke.py), [тесты](tests), [CI](.github/workflows/ci.yml). Команды запуска и диагностики приведены в [README](README.md).
+- Docker-тег `commitsense:local`. Основной маршрут POST /predict, состояние и версия через GET /health, /ready, /version. Проверка — [smoke-test](tests/smoke.py), [тесты](tests), [CI](.github/workflows/ci.yml). Команды запуска и диагностики приведены в [README](README.md).
 
 ## Эксплуатация
 
-[Трасса клиента](artifacts/trace.jsonl) и [журнал сервиса](artifacts/requests.jsonl) соединяются по request_id. Для c15 это `fa16eb2296c54f38a76b148a01290e49`. Среди пяти запросов три успешных, два ожидаемых отказа (413, 422), ноль ответов 5xx. Серверная задержка успешных запросов 0,367–0,578 с. В c15 при HTTP 200 тип ошибочен. Состояние API не заменяет проверку качества.
+[Трасса клиента](artifacts/trace.jsonl) и [журнал сервиса](artifacts/requests.jsonl) соединяются по request_id. Для c15 это `edc7fec6975445c2b6fb7502ca541c0f`. Среди пяти запросов три успешных, два ожидаемых отказа (413, 422), ноль ответов 5xx. Серверная задержка успешных запросов составила 0,426–0,473 с.
 
-Prometheus собирает /metrics каждые пять секунд. Три последовательных 503 требуют проверки модели и сети. [Проверка разрыва соединения](artifacts/outage.json) вернула три контролируемых отказа. После восстановления связи контрольный запрос прошёл. Пять и более исправлений среди 20 размеченных предложений требуют повторной оценки. При нарушении порогов переключить версию, проверить /version и повторить запрос. [Откат v2 → v1 → v2](artifacts/rollback.jsonl) выполнен на 14B.
+Prometheus собирает /metrics каждые пять секунд. Три последовательных 503 требуют проверки модели и сети. [Проверка разрыва соединения](artifacts/outage.json) вернула три контролируемых отказа. После восстановления связи контрольный запрос прошёл. Пять и более исправлений среди 20 размеченных предложений требуют повторной оценки. При нарушении порогов переключить версию, проверить /version и повторить запрос. [Откат и возврат](artifacts/rollback.jsonl) проверены на живом сервисе. Архивная конфигурация использует Qwen2.5-Coder 14B с промптом v2.
 
 Код не исполняется. В журнале остаются идентификаторы, статус, длины, токены и время. Патчи с секретами или персональными данными передавать нельзя. Ограничение — 12 КиБ и окно 8192 токена. Защита от инструкций внутри кода неполна, результат подтверждает разработчик. Сервис рассчитан на локальную работу без публичного доступа.
